@@ -48,8 +48,8 @@ Azure cli를 설치한다.
     --service-cidr : service cluster에 할당할 IP대역 ( CIDR format )
     --vnet-subnet-id : subnet의 ID
 
-** AKS가 만들어지면 VMSS (Virtual Machine Scale Set), NSG (Network Security Group), LB(LoadBalancer) 와 여기에 할당할 Public IP가 만들어진다.
-** Pod들은 VMSS의 VM에서 구동되고 NSG를 통해 auto scale out, auto scale in 등의 정책을 부여할 수 있다.
+* AKS가 만들어지면 VMSS (Virtual Machine Scale Set), NSG (Network Security Group), LB(LoadBalancer) 와 여기에 할당할 Public IP가 만들어진다.
+* Pod들은 VMSS의 VM에서 구동되고 NSG를 통해 auto scale out, auto scale in 등의 정책을 부여할 수 있다.
 
 ## AKS 접속
 
