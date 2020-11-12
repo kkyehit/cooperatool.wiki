@@ -107,7 +107,7 @@
 ## Secret 생성
 
 
-
+#### ref.
 [aks with cli](https://zero-to-jupyterhub.readthedocs.io/en/latest/kubernetes/microsoft/step-zero-azure.html)
 
 [acr](https://docs.microsoft.com/ko-kr/azure/container-registry/container-registry-get-started-azure-cli)
