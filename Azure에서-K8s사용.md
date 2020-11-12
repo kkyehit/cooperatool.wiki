@@ -61,5 +61,15 @@
 * **Pod**들은 **VMSS**의 **VM**에서 구동되고 **NSG**를 통해 `auto scale out`, `auto scale in` 등의 정책을 부여할 수 있다.
 
 ## AKS 접속
+0.  kubectl 설치
+
+        az aks install-cli
+
+1. 접속을 위한 credential 얻기
+
+        az aks get-credentials \
+             --name <CLUSTER-NAME> \
+             --resource-group <RESOURCE-GROUP-NAME> \
+             --output table
 
 [aks with cli](https://zero-to-jupyterhub.readthedocs.io/en/latest/kubernetes/microsoft/step-zero-azure.html)
