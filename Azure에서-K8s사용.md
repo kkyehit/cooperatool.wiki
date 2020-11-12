@@ -1,4 +1,3 @@
-
 ## AKS 생성
 ### require
 0. Azure cli를 설치한다.
@@ -71,6 +70,23 @@
              --name <CLUSTER-NAME> \
              --resource-group <RESOURCE-GROUP-NAME> \
              --output table
+## ACR 생성
+1. Azure Container Registry 생성
+
+        az acr create 
+            --resource-group <RESOURCE-GROUP-NAME>  \ 
+            --name <CONTAINER-REGISTRY-NAME>   \ 
+            --sku <Type>
+
+2.  ACR에 로그인
+    
+        az acr login 
+             --name  <registry-name>
+
+3. docker image push
+ 
+         docker -t <login-server>/<image-name>:<tag> .
+         docker push <login-server>/<image-name>:<tag>
 
 ## AKS와 ACR 연결
     az aks update 
@@ -78,5 +94,9 @@
         -g <RESOURCE-GROUP-NAME> \
         --attach-acr <CONTAINER-REGISTRY-NAME>
 
+## Secret 생성
+
+
 
 [aks with cli](https://zero-to-jupyterhub.readthedocs.io/en/latest/kubernetes/microsoft/step-zero-azure.html)
+[acr] (https://docs.microsoft.com/ko-kr/azure/container-registry/container-registry-get-started-azure-cli)
