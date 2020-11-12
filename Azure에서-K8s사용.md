@@ -39,10 +39,10 @@
 7. AKS Cluster 생성
 
        az aks create --name <CLUSTER-NAME> --resource-group <RESOURCE-GROUP-NAME> --ssh-key-value ssh-key-<CLUSTER-NAME>.pub \
-    --node-count 3 --node-vm-size Standard_D2s_v3 --service-principal $SP_ID --client-secret $SP_PASSWD \
-    --dns-service-ip 10.0.0.10 \ --docker-bridge-address 172.17.0.1/16 --network-plugin azure --network-policy azure \
-    --service-cidr 10.0.0.0/16 --vnet-subnet-id $SUBNET_ID --output table
-
+           --node-count 3 --node-vm-size Standard_D2s_v3 --service-principal $SP_ID --client-secret $SP_PASSWD \
+           --dns-service-ip 10.0.0.10 \ --docker-bridge-address 172.17.0.1/16 --network-plugin azure --network-policy azure \
+           --service-cidr 10.0.0.0/16 --vnet-subnet-id $SUBNET_ID --output table
+ 
 > --name : cluster에 할당할 이름\
     --ssh-key-value : 생성한 ssh public key\
     --node-count : Kubernetes cluster에서 사용할 노드 수\
