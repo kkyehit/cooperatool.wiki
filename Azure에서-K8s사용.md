@@ -1,3 +1,4 @@
+## AKS 생성
 ### require
 Azure cli를 설치한다.
 
@@ -30,8 +31,26 @@ Azure cli를 설치한다.
 
 7. AKS Cluster 생성
 > az aks create --name <CLUSTER-NAME> --resource-group <RESOURCE-GROUP-NAME> --ssh-key-value ssh-key-<CLUSTER-NAME>.pub \
-    --node-count 3 --node-vm-size Standard_D2s_v3 --service-principal $SP_ID --client-secret $SP_PASSWD --dns-service-ip 10.0.0.10 \
-    --docker-bridge-address 172.17.0.1/16 --network-plugin azure --network-policy azure --service-cidr 10.0.0.0/16 --vnet-subnet-id $SUBNET_ID \
-    --output table
+    --node-count 3 --node-vm-size Standard_D2s_v3 --service-principal $SP_ID --client-secret $SP_PASSWD \
+    --dns-service-ip 10.0.0.10 \ --docker-bridge-address 172.17.0.1/16 --network-plugin azure --network-policy azure \
+    --service-cidr 10.0.0.0/16 --vnet-subnet-id $SUBNET_ID --output table
+
+    --name : cluster에 할당할 이름
+    --ssh-key-value : 생성한 ssh public key
+    --node-count : Kubernetes cluster에서 사용할 노드 수
+    --node-vm-size : 노드의 크기
+    --service-principal : service principal의 ID
+    --client-secret : service principal의 Passwork
+    --dns-service-ip : Kubernetes DNS service에 할당할 IP 주소
+    --docker-bridge-address : Docker bridge에 사용할 IP 주소 ( CIDR format )
+    --network-plugin : 사용할 Kubernetes network plugin.  위 예제에서는 azure의 network plugin사용.
+    --network-policy : 사용할 Kubernetes network policy. 위 예제에서는 azure의 network policy사용.
+    --service-cidr : service cluster에 할당할 IP대역 ( CIDR format )
+    --vnet-subnet-id : subnet의 ID
+
+** AKS가 만들어지면 VMSS (Virtual Machine Scale Set), NSG (Network Security Group), LB(LoadBalancer) 와 여기에 할당할 Public IP가 만들어진다.
+** Pod들은 VMSS의 VM에서 구동되고 NSG를 통해 auto scale out, auto scale in 등의 정책을 부여할 수 있다.
+
+## AKS 접속
 
 [aks with cli](https://zero-to-jupyterhub.readthedocs.io/en/latest/kubernetes/microsoft/step-zero-azure.html)
