@@ -72,4 +72,11 @@
              --resource-group <RESOURCE-GROUP-NAME> \
              --output table
 
+## AKS와 ACR 연결
+    az aks update 
+        -n <CLUSTER-NAME> \
+        -g <RESOURCE-GROUP-NAME> \
+        --attach-acr <CONTAINER-REGISTRY-NAME>
+
+
 [aks with cli](https://zero-to-jupyterhub.readthedocs.io/en/latest/kubernetes/microsoft/step-zero-azure.html)
