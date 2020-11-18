@@ -68,7 +68,26 @@ public class MyController {
 
 > **@Autowired**  : 스프링 프레임워크에서 관리하는 Bean 객체와 같은 타입의 객체를 찾아서 자동으로 주입해주는 것. 해당 객체를 Bean으로 등록하지 않으면 주입해줄 수 없다.
 
+#### Spring Container
+- Spring Framework의 core로 (Bean)[#Bean] 객체의 생성, 연결, 설정 및 전체 생명 주기를 관리하는 Container이다.
+- [POJO](#POJO)와 Metadata를 이용해 Application을 구성한다. [zatawiki](https://zetawiki.com/wiki/%EC%8A%A4%ED%94%84%EB%A7%81_IoC_%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88)
+- Application 구성요소를 관리하기 위해 의존성 주입을 활용한다.
+
+##### Spring Container의 종류
+###### BeanFactory
+- Bean 객체를 생성하고 관리하는 Class  
+###### ApplcationContext
+- BeanFactory와 유사하지만 향상된 형태의 컨테이너
+
+##### POJD
+- Application 의 핵심 코드를 담고 있는 Class
+- 특정 환경에 종속되지 않는 단순한 Class
+
+##### Bean
+- Spring Container가 생성하고 관리하는 Application 객체
+
 >출처: 
-[Spring 특징](https://goddaehee.tistory.com/1dd56) /
-[Spring 구현](https://wordbe.tistory.com/entry/Spring-Java-Spring-%EA%B8%B0%EB%B3%B8) /
-[AOP](https://goddaehee.tistory.com/154) 
+[Spring 특징](https://goddaehee.tistory.com/1dd56)  
+[Spring 구현](https://wordbe.tistory.com/entry/Spring-Java-Spring-%EA%B8%B0%EB%B3%B8)  
+[AOP](https://goddaehee.tistory.com/154)  
+[spring/컨테이너](http://www.incodom.kr/spring/%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88)   
